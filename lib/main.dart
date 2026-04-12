@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_deck/flutter_deck.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 void main() {
   runApp(const TarasPresentationApp());
@@ -167,11 +168,46 @@ class _TitleSlide extends FlutterDeckSlideWidget {
 
   @override
   Widget build(BuildContext context) {
-    return FlutterDeckSlide.title(
-      title: 'AI в рекрутингу:\nяк наймати з допомогою агентів',
-      subtitle:
-          'Тарас — Engineering Manager @ FotoFinder\n'
-          'linkedin.com/in/tbazyshyn  |  x.com/tbazyshyn',
+    final textTheme = FlutterDeckTheme.of(context).textTheme;
+    return FlutterDeckSlide.blank(
+      builder: (context) => Center(
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Text(
+              'AI в рекрутингу:\nяк наймати з допомогою агентів',
+              style: textTheme.display,
+              textAlign: TextAlign.center,
+            ),
+            const SizedBox(height: 24),
+            Text(
+              'Тарас — Engineering Manager @ FotoFinder',
+              style: textTheme.subtitle,
+              textAlign: TextAlign.center,
+            ),
+            const SizedBox(height: 16),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                _linkButton(
+                  context,
+                  label: 'linkedin.com/in/tbazyshyn',
+                  url: 'https://linkedin.com/in/tbazyshyn',
+                ),
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 12),
+                  child: Text('|', style: textTheme.bodyLarge),
+                ),
+                _linkButton(
+                  context,
+                  label: 'x.com/tbazyshyn',
+                  url: 'https://x.com/tbazyshyn',
+                ),
+              ],
+            ),
+          ],
+        ),
+      ),
     );
   }
 }
@@ -2121,6 +2157,28 @@ class _QaSlide extends FlutterDeckSlideWidget {
 // =============================================================================
 // Helper widgets
 // =============================================================================
+
+Widget _linkButton(
+  BuildContext context, {
+  required String label,
+  required String url,
+}) {
+  final textTheme = FlutterDeckTheme.of(context).textTheme;
+  return MouseRegion(
+    cursor: SystemMouseCursors.click,
+    child: GestureDetector(
+      onTap: () => launchUrl(Uri.parse(url)),
+      child: Text(
+        label,
+        style: textTheme.bodyLarge.copyWith(
+          color: const Color(0xFF005BBB),
+          decoration: TextDecoration.underline,
+          decorationColor: const Color(0xFF005BBB),
+        ),
+      ),
+    ),
+  );
+}
 
 Widget _bulletItem(BuildContext context, String text) {
   return Row(
