@@ -179,13 +179,18 @@ class _TitleSlide extends FlutterDeckSlideWidget {
               style: textTheme.display,
               textAlign: TextAlign.center,
             ),
-            const SizedBox(height: 24),
+            const SizedBox(height: 32),
+            CircleAvatar(
+              radius: 48,
+              backgroundImage: const AssetImage('assets/speaker_ava.png'),
+            ),
+            const SizedBox(height: 16),
             Text(
               'Тарас — Engineering Manager @ FotoFinder',
               style: textTheme.subtitle,
               textAlign: TextAlign.center,
             ),
-            const SizedBox(height: 16),
+            const SizedBox(height: 12),
             Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
