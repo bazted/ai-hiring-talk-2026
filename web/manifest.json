@@ -1,11 +1,11 @@
 {
-    "name": "taras_presentation",
-    "short_name": "taras_presentation",
+    "name": "AI в рекрутингу: як наймати з допомогою агентів",
+    "short_name": "AI в рекрутингу",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0175C2",
     "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
+    "description": "AI в рекрутингу: як наймати з допомогою агентів",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [
