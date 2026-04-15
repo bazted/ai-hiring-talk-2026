@@ -229,7 +229,7 @@ class _AboutTarasSlide extends FlutterDeckSlideWidget {
           speakerNotes: '''
 - Не буду повторюватись — ви вже знаєте хто я.
 - Я наймаю людей. Це частина моєї роботи як EM.
-- За останній рік провів 30+ інтерв'ю на різні ролі.
+- За останній рік провів 10+ інтерв'ю на різні ролі.
 - Підготовка до кожного — годинник болю і generic питань.
 - І ось я подумав: а що якщо AI може з цим допомогти?
 - Fun fact: маю 2 кроликів — вони б пройшли будь-який HR-скринінг.
@@ -250,7 +250,7 @@ class _AboutTarasSlide extends FlutterDeckSlideWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               const SizedBox(height: 32),
-              _bulletItem(context, '30+ інтерв\'ю за останній рік'),
+              _bulletItem(context, '10+ інтерв\'ю за останній рік'),
               const SizedBox(height: 12),
               _bulletItem(context, 'Ruby on Rails, Flutter, Cloud Architect'),
               const SizedBox(height: 12),
